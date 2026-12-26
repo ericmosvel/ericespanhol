@@ -1,0 +1,39 @@
+---
+import { site } from '../config/site';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<a class:list={['button', 'quiz', { compact }]} href={site.diagnostic.href}>
+  <slot />
+  {!compact && (
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20">
+      <path d="M2 10h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" />
+    </svg>
+  )}
+</a>
+
+<style>
+  .quiz:not(.compact) {
+    margin-top: 26px;
+  }
+  .quiz.compact {
+    font-size: 13px;
+    padding: 10px 14px;
+    min-height: 44px;
+  }
+  @media (max-width: 359px) {
+    .quiz.compact {
+      padding-inline: 10px;
+    }
+  }
+  @media (min-width: 640px) {
+    .quiz.compact {
+      padding-inline: 22px;
+      font-size: 15px;
+    }
+  }
+</style>

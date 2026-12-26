@@ -1,0 +1,70 @@
+---
+import QuizLink from './QuizLink.astro';
+import Logo from '../assets/logotipo.svg';
+---
+
+<header>
+  <nav class="site-nav" aria-label="Principal">
+    <a href="#main" aria-label="eric.esp"><Logo class="brand" aria-hidden="true" /></a>
+    <button hidden aria-controls="links" aria-expanded="false">
+      Menu
+    </button>
+    <div id="links">
+      <a href="#method">Método</a>
+      <a href="#about">Sobre mim</a>
+      <a href="#plans">Planos</a>
+      <a href="/explore">Explore</a>
+    </div>
+    <QuizLink compact>Fazer o teste</QuizLink>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.site-nav button[aria-controls="links"]')!;
+  const links = document.getElementById('links')!;
+  const mobile = matchMedia('(max-width: 639px)');
+
+  function menu(open = false) {
+    toggle.hidden = !mobile.matches;
+    toggle.setAttribute('aria-expanded', String(open));
+    links.hidden = mobile.matches && !open;
+  }
+
+  menu();
+  mobile.addEventListener('change', () => menu());
+  toggle.addEventListener('click', () => menu(Boolean(links.hidden)));
+  links.addEventListener('click', () => menu());
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobile.matches && !links.hidden) {
+      menu();
+      toggle.focus();
+    }
+  });
+</script>
+
+<style>
+  #links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    order: 3;
+    width: 100%;
+  }
+  #links a:hover {
+    text-decoration: underline;
+  }
+  @media (min-width: 640px) {
+    #links {
+      width: auto;
+      order: 0;
+      gap: 30px;
+    }
+  }
+  @media (min-width: 1024px) {
+    #links {
+      gap: 44px;
+    }
+  }
+</style>

@@ -1,0 +1,198 @@
+---
+import { getImage, Image } from 'astro:assets';
+import desktop from '../assets/landing/hero-desktop.jpg';
+import mobile from '../assets/landing/hero-mobile.jpg';
+import QuizLink from './QuizLink.astro';
+
+const portrait = await getImage({ src: mobile, widths: [400, 600, 800], format: 'webp', quality: 75 });
+---
+
+<section class="hero wide">
+  <picture>
+    <source
+      media="(max-width: 767px)"
+      type="image/webp"
+      srcset={portrait.srcSet.attribute}
+      sizes="94vw"
+      width={mobile.width}
+      height={mobile.height}
+    />
+    <Image
+      src={desktop}
+      widths={[1280, 1500, 1860]}
+      sizes="(max-width: 1280px) 1280px, 1440px"
+      quality={82}
+      loading="eager"
+      fetchpriority="high"
+      alt=""
+    />
+  </picture>
+  <div class="copy">
+    <a class="proof" href="#stories">
+      <span class="avatars" aria-hidden="true">
+        {['bg-learning', 'bg-progress', 'bg-culture'].map((tone) => (
+          <svg class={tone} viewBox="0 0 36 36">
+            <circle cx="18" cy="13" r="6" />
+            <path d="M5 36a13 14 0 0 1 26 0Z" />
+          </svg>
+        ))}
+      </span>
+      <span>
+        <strong>Quem aprende, recomenda.</strong>
+      </span>
+    </a>
+    <h1>
+      Fale espanhol.
+      <br />
+      Viva o mundo
+      <br />
+      <span>sem traduções.</span>
+    </h1>
+    <p>
+      Aulas individuais e online com um professor nativo colombiano. Aprenda espanhol para a vida real.
+    </p>
+    <QuizLink>Descobrir meu nível</QuizLink>
+    <small class="caption">Teste gratuito · A1 ao B2</small>
+  </div>
+</section>
+<ul class="trust">
+  <li>Professor nativo</li>
+  <li>Aulas individuais</li>
+  <li>100% online</li>
+</ul>
+
+<style>
+  .hero {
+    margin-top: 0;
+    background: #f8efe4;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .copy {
+    position: relative;
+    padding: 24px 5% 16px;
+  }
+  .proof {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    min-height: 44px;
+    margin-bottom: 18px;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+  .avatars {
+    display: flex;
+    flex: none;
+  }
+  .avatars svg {
+    width: clamp(30px, 5vw, 40px);
+    border: 2px solid var(--color-surface);
+    border-radius: 50%;
+    overflow: hidden;
+  }
+  .avatars svg + svg {
+    margin-left: -10px;
+  }
+  .copy p {
+    max-width: 440px;
+    color: var(--color-ink);
+  }
+  .copy small {
+    padding-left: 30px;
+    color: var(--color-ink);
+  }
+  .hero picture {
+    height: auto;
+    mask-image: linear-gradient(transparent, #000 8%);
+  }
+  .hero img {
+    aspect-ratio: 800 / 627;
+  }
+  .trust {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: calc(100% - 2 * var(--edge));
+    max-width: 1240px;
+    margin: auto;
+    list-style: none;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 28px 0 0;
+    gap: 8px 22px;
+  }
+  .trust li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .trust li:before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-action);
+  }
+  h1 span {
+    color: var(--color-action);
+  }
+  @media (min-width: 640px) {
+    .copy {
+      padding-left: 7%;
+    }
+  }
+  @media (min-width: 768px) {
+    .hero {
+      min-height: clamp(580px, 47vw, 680px);
+      justify-content: center;
+    }
+    .hero picture,
+    .hero:before {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      mask-image: none;
+    }
+    .hero img {
+      aspect-ratio: auto;
+      height: 100%;
+      object-position: 64% center;
+    }
+    .hero:before {
+      content: '';
+      z-index: 1;
+      background: linear-gradient(
+        90deg,
+        #fffaf1ed,
+        #fffaf1cb 43%,
+        transparent 70%
+      );
+    }
+    .copy {
+      padding: 0;
+      margin-left: 6%;
+      width: min(54%, 540px);
+      z-index: 2;
+    }
+    .proof {
+      margin-bottom: 22px;
+    }
+    .trust {
+      gap: 56px;
+      font-size: 16px;
+      padding-top: 36px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .copy {
+      margin-left: 7%;
+      width: min(52%, 540px);
+    }
+    .copy p {
+      margin-top: 22px;
+    }
+  }
+</style>

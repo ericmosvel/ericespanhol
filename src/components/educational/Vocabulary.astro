@@ -1,0 +1,20 @@
+---
+interface Props { spanish: string; portuguese: string }
+const { spanish, portuguese } = Astro.props;
+---
+
+<dl>
+  <dt lang="es">{spanish}</dt>
+  <dd>{portuguese}</dd>
+</dl>
+
+<style>
+  dl {
+    padding: 20px 24px;
+    border-radius: 16px;
+    background: var(--color-learning);
+    margin: 24px 0;
+  }
+  dt { font-weight: 700; }
+  dd { margin: 4px 0 0; color: var(--color-muted); }
+</style>

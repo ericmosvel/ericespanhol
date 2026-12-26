@@ -1,0 +1,47 @@
+---
+import { site } from '../config/site';
+import Logo from '../assets/logotipo.svg';
+---
+
+<footer class="dark">
+  <Logo class="brand" role="img" aria-label="eric.esp" />
+  <p>{site.tagline}</p>
+  {site.footerLinks.length > 0 && (
+    <nav aria-label="Rodapé">
+      {site.footerLinks.map(([label, href]) => <a href={href}>{label}</a>)}
+    </nav>
+  )}
+</footer>
+
+<style>
+  footer,
+  nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+  }
+  footer {
+    margin-top: var(--space);
+    padding: 50px var(--edge);
+    text-align: center;
+  }
+  footer p {
+    margin: 0;
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+  @media (min-width: 768px) {
+    footer {
+      justify-content: space-between;
+      padding: 64px 7%;
+    }
+  }
+</style>

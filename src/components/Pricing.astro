@@ -1,0 +1,149 @@
+---
+import { planContact, site } from '../config/site';
+
+const plans = [
+  { name: 'Essencial', price: 240, minutes: 60, hours: 4 },
+  { name: 'Intensivo', price: 340, minutes: 90, hours: 6 },
+];
+const benefits = ['4 aulas por mês', 'Material personalizado', '100% online'];
+const segments = [1, 2, 3, 4, 5, 6];
+---
+
+<section id="plans" aria-labelledby="plans-title">
+  <p class="index">06 / Invista em você</p>
+  <h2 id="plans-title">Dois planos. Seu próprio caminho.</h2>
+  <p>Atenção individual em todas as aulas.</p>
+  <div class="card-grid">
+    {plans.map(({ name, price, minutes, hours }) => (
+      <article class:list={{ lavender: name === 'Intensivo' }}>
+        <h3>
+          {name}
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            {name === 'Essencial' ? (
+              <path d="M6 21h12M12 21v-5C12 10 8 8 3 8c0 5 3 8 9 8Zm0 0v-5c0-5 3-8 9-8 0 5-3 8-9 8" />
+            ) : (
+              <path d="M10 5Q11 12 18 13Q11 14 10 21Q9 14 2 13Q9 12 10 5ZM18 2Q18.5 5.5 22 6Q18.5 6.5 18 10Q17.5 6.5 14 6Q17.5 5.5 18 2Z" />
+            )}
+          </svg>
+        </h3>
+        <p class="price"><strong>R$ {price}</strong> /mês</p>
+        <div class="duration">
+          <strong>{minutes} min</strong>
+          Por aula individual
+          <span class="segments" aria-hidden="true">
+            {segments.map(hour => <span class:list={{ active: hour <= hours }} />)}
+          </span>
+          {hours} horas mensais
+        </div>
+        <ul role="list">
+          {benefits.map(benefit => (
+            <li>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              {benefit}
+            </li>
+          ))}
+        </ul>
+        <a class="button" href={planContact(name)} aria-disabled={site.whatsapp ? undefined : 'true'}
+          aria-label={`Quero este plano: ${name}`}>
+          Quero este plano
+        </a>
+      </article>
+    ))}
+  </div>
+  {!site.whatsapp && <small class="caption">Contato por WhatsApp ainda indisponível.</small>}
+</section>
+
+<style>
+  article {
+    padding: 20px;
+    border-radius: 24px;
+  }
+  h3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: clamp(1.375rem, 2vw, 1.625rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+  svg {
+    color: var(--color-action);
+    flex: none;
+  }
+  .price, .duration {
+    color: var(--color-muted);
+    font-size: clamp(0.875rem, 1.25vw, 1rem);
+    line-height: 1.5;
+  }
+  .price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin: 22px 0 18px;
+  }
+  strong {
+    display: block;
+    color: var(--color-ink);
+    font-size: clamp(2.25rem, 3.5vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+  }
+  .duration {
+    padding: 18px;
+    border-radius: 16px;
+    background: var(--color-canvas);
+  }
+  .lavender .duration {
+    background: #ddd6fe;
+  }
+  .duration strong {
+    font-size: clamp(1.625rem, 2.5vw, 2rem);
+    margin-bottom: 6px;
+  }
+  .segments {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+    margin: 7px 0;
+  }
+  .segments span {
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: rgb(36 32 79 / 9%);
+  }
+  .segments .active {
+    background: var(--color-action);
+  }
+  ul {
+    display: grid;
+    gap: 18px;
+    padding: 0;
+    margin: 18px 0 24px;
+    list-style: none;
+    font-size: 1rem;
+    color: var(--color-muted);
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .button {
+    margin-top: auto;
+    background: var(--color-ink);
+  }
+  .button[href]:hover {
+    background: var(--color-action);
+  }
+  @media (min-width: 768px) {
+    article {
+      padding: clamp(28px, 2.5vw, 32px);
+    }
+    .duration {
+      padding: 20px;
+    }
+  }
+</style>

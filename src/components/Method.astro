@@ -1,0 +1,45 @@
+---
+import BentoPhoto from './BentoPhoto.astro';
+import methodology from '../assets/landing/methodology.jpg';
+---
+
+<section id="method">
+  <p class="index">04 / A experiência de aprender</p>
+  <h2>Menos decoreba. Mais significado.</h2>
+  <div class="card-grid learning">
+    <article class="feature">
+      <div>
+        <h3>Compreenda antes de decorar</h3>
+        <p>
+          Nas aulas online, imagens e situações do dia a dia ajudam você a entender novas palavras pelo
+          contexto.
+        </p>
+      </div>
+      <BentoPhoto src={methodology} />
+    </article>
+    <article class="peach">
+      <div>
+        <h3>Seu ritmo. Seus interesses.</h3>
+        <p>
+          Os materiais são personalizados de acordo com seus objetivos e com os assuntos que despertam
+          sua curiosidade.
+        </p>
+      </div>
+    </article>
+    <article class="mint">
+      <div>
+        <h3>Cultura que ganha vida.</h3>
+        <p>
+          Músicas e histórias do mundo hispânico dão início a conversas sobre a vida, os costumes e as
+          expressões locais.
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .learning .feature {
+    flex-direction: column-reverse;
+  }
+</style>

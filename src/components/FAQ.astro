@@ -1,0 +1,65 @@
+<section class="split faq">
+  <div>
+    <p class="index">08 / Sem complicações</p>
+    <h2>Vamos esclarecer suas dúvidas.</h2>
+  </div>
+  <div>
+    <details>
+      <summary>Preciso saber espanhol para começar?</summary>
+      <p>Não. Você pode começar do zero, com atividades para quem está dando os primeiros passos.</p>
+    </details>
+    <details>
+      <summary>Como funcionam as aulas individuais?</summary>
+      <p>São quatro aulas online por mês, personalizadas de acordo com seus objetivos e interesses.</p>
+    </details>
+    <details>
+      <summary>O material está incluído?</summary>
+      <p>Sim. Os dois planos incluem material personalizado.</p>
+    </details>
+    <details>
+      <summary>Como funciona o teste de nível?</summary>
+      <p>
+        O teste é progressivo e inclui gramática, leitura e áudio. O resultado indica uma estimativa do
+        seu nível.
+      </p>
+    </details>
+  </div>
+</section>
+
+<style>
+  details {
+    border-bottom: 1px solid #ccc9d7;
+  }
+  summary {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-weight: 700;
+    padding: 22px 0;
+    transition: color 220ms;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:after {
+    content: '+';
+    font-size: 24px;
+    line-height: 1;
+  }
+  details[open] summary:after {
+    content: '−';
+  }
+  summary:hover {
+    color: var(--color-action);
+  }
+  details p {
+    margin: 0 0 22px;
+    animation: appear 250ms;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+</style>

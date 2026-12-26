@@ -1,0 +1,30 @@
+---
+import ExploreLayout from '../../layouts/ExploreLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { publishedPosts } from '../../lib/explore';
+
+const posts = await publishedPosts();
+const description = 'Aprenda com histórias, situações reais e descobertas culturais.';
+---
+
+<ExploreLayout
+  title="Explore o Espanhol | Artigos de espanhol e cultura hispânica"
+  description="Pratique espanhol com artigos para brasileiros sobre conversação, estratégias de estudo e cultura hispânica. Escolha uma leitura pelo seu nível."
+  collection={posts}
+>
+  <p class="index">Conteúdo e cultura</p>
+  <h1>Explore o Espanhol</h1>
+  <p>{description}</p>
+  <div class="articles">
+    {posts.map(post => <ArticleCard post={post} heading="h2" />)}
+  </div>
+</ExploreLayout>
+
+<style>
+  .articles {
+    margin-top: 32px;
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  }
+</style>

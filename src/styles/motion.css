@@ -1,0 +1,185 @@
+.landing {
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-fast: 180ms;
+  --motion-interactive: 220ms;
+  --motion-accordion: 250ms;
+  --motion-image: 350ms;
+  --motion-reveal: 650ms;
+  --motion-stagger: 80ms;
+  --motion-distance: 16px;
+  --motion-zoom: 1.025;
+}
+
+/* Nothing starts hidden. Backwards fill applies only during a scheduled delay. */
+@keyframes hero-fade {
+  from { opacity: 0; }
+}
+
+@keyframes landing-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-distance));
+  }
+}
+
+@keyframes answer-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing .hero .copy > * {
+    animation: hero-fade 600ms var(--motion-ease) backwards;
+  }
+
+  .landing .hero .copy > h1 {
+    animation-delay: 60ms;
+  }
+
+  .landing .hero .copy > p {
+    animation-delay: 120ms;
+  }
+
+  .landing .hero .copy > :is(.button, .caption) {
+    animation-delay: 180ms;
+  }
+
+  .landing .hero .copy > :focus-within {
+    animation-delay: 0ms;
+    animation-duration: 0ms;
+  }
+
+  .landing .hero .quiz > svg {
+    transition: translate var(--motion-fast) var(--motion-ease);
+  }
+
+  .landing .hero .quiz:focus-visible > svg {
+    translate: 4px;
+  }
+
+  .landing .is-entering {
+    animation: landing-enter var(--motion-reveal) var(--motion-ease) backwards;
+    animation-delay: calc(var(--reveal-index, 0) * var(--motion-stagger));
+  }
+
+  .landing :is(.index, h2, .heading, .faq > div:first-child, footer) {
+    --motion-distance: 8px;
+  }
+
+  /* A focused control or an anchor destination must be readable immediately. */
+  .landing .is-entering:focus-within,
+  .landing section:target .is-entering {
+    animation: none;
+  }
+
+  .landing :is(.button[href], button:enabled) {
+    transition: transform var(--motion-fast) var(--motion-ease),
+                background-color var(--motion-fast) var(--motion-ease);
+  }
+
+  .landing :is(.button[href], button:enabled):not(:where(.hero *)):active {
+    transform: scale(0.985);
+  }
+
+  .landing #plans article {
+    transition: translate var(--motion-interactive) var(--motion-ease),
+                box-shadow var(--motion-interactive) var(--motion-ease);
+  }
+
+  .landing #plans article:focus-within {
+    translate: 0 -4px;
+    box-shadow: 0 12px 28px rgb(36 32 79 / 10%);
+  }
+
+  .landing .faq summary::after {
+    transition: transform var(--motion-accordion) var(--motion-ease);
+  }
+
+  .landing .faq details[open] summary::after {
+    transform: rotate(180deg);
+  }
+
+  .landing .faq details[open] p {
+    animation: answer-enter var(--motion-accordion) var(--motion-ease);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .landing :is(#links a, .all, footer nav a) {
+    text-decoration: underline transparent;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color var(--motion-fast) var(--motion-ease),
+                color var(--motion-fast) var(--motion-ease);
+  }
+
+  .landing :is(#links a, .all, footer nav a):hover {
+    text-decoration-color: currentColor;
+  }
+
+  .landing #links a:hover {
+    color: var(--color-action);
+  }
+
+  .landing .faq summary,
+  .landing #featured .card h3 {
+    transition: color var(--motion-interactive) var(--motion-ease);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .landing .hero .quiz:hover > svg {
+      translate: 4px;
+    }
+
+    .landing #plans article:hover {
+      translate: 0 -4px;
+      box-shadow: 0 12px 28px rgb(36 32 79 / 10%);
+    }
+
+    .landing .button[href]:not(:where(.hero *)):hover:not(:active) {
+      transform: translateY(-2px);
+    }
+
+    /* Keep the lower photo edge fixed; the rounded card clips the other edges. */
+    .landing #featured .card img {
+      transform-origin: center bottom;
+      transition: transform var(--motion-image) var(--motion-ease);
+    }
+
+    .landing #featured .card:hover img {
+      transform: scale(var(--motion-zoom));
+    }
+
+    .landing #featured .card .meta svg {
+      transition: transform var(--motion-interactive) var(--motion-ease);
+    }
+
+    .landing #featured .card:is(:hover, :focus-visible) .meta svg {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.landing .hero .button[href] {
+  transition: none;
+}
+
+/* Suppress existing component hover transitions on touch and coarse pointers. */
+@media (hover: none), (pointer: coarse) {
+  .landing :is(.button, button, .faq summary, .card h3, .card img) {
+    transition: none;
+  }
+  .landing #featured .card:hover img {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing .faq summary::after {
+    transition: none;
+  }
+  .landing #featured {
+    scroll-behavior: auto;
+  }
+}

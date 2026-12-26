@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import teacher from '../assets/landing/teacher.jpg';
+---
+
+<section id="about" class="split">
+  <figure>
+    <Image
+      src={teacher}
+      widths={[360, 500, 680]}
+      sizes="(max-width: 767px) 94vw, (max-width: 1180px) 42vw, 495px"
+      alt="Homem sorrindo ao lado de uma janela. Imagem ilustrativa."
+    />
+    <figcaption class="caption">Imagem ilustrativa · Retrato do professor pendente</figcaption>
+  </figure>
+  <div>
+    <p class="index">03 / Prazer em conhecer você</p>
+    <h2>Por trás de cada aula, uma pessoa.</h2>
+    <p>
+      Sou professor nativo colombiano. Minha proposta é conectar você ao espanhol que se fala, se escuta
+      e se vive todos os dias.
+    </p>
+    <em class="editorial" lang="es">Nos vemos en clase.</em>
+  </div>
+</section>
+
+<style>
+  figure img {
+    aspect-ratio: 680 / 846;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--color-surface);
+  }
+  @media (min-width: 768px) {
+    #about {
+      max-width: 1100px;
+      gap: 10%;
+    }
+  }
+</style>

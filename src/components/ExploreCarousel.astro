@@ -1,0 +1,121 @@
+---
+import ArticleCard from './ArticleCard.astro';
+import { publishedPosts } from '../lib/explore';
+
+const posts = (await publishedPosts())
+  .filter(post => post.data.featuredOrder !== undefined)
+  .sort((a, b) => a.data.featuredOrder! - b.data.featuredOrder!)
+  .slice(0, 3);
+---
+
+<section id="explore" aria-labelledby="explore-title" aria-roledescription="carrossel">
+  <p class="index">07 / Conteúdo e cultura</p>
+  <div class="heading">
+    <h2 id="explore-title">Explore o Espanhol</h2>
+    <div class="controls" hidden>
+      {['Artigo anterior', 'Próximo artigo'].map(label => (
+        <button type="button" aria-controls="featured" aria-label={label}>
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12h18m-8-8 8 8-8 8" stroke="currentColor" stroke-width="1.8" fill="none" />
+          </svg>
+        </button>
+      ))}
+    </div>
+  </div>
+  <p>Aprenda com histórias, situações reais e descobertas culturais.</p>
+  <div class="carousel-wrapper" id="featured" tabindex="0" role="group" aria-label="Artigos em destaque">
+    {posts.map((post, index) => (
+      <div role="group" aria-label={`${index + 1} de ${posts.length}`}>
+        <ArticleCard post={post} />
+      </div>
+    ))}
+  </div>
+  <span class="sr-only" role="status"></span>
+  <a class="all" href="/explore/">Ver todos os artigos <span aria-hidden="true">→</span></a>
+</section>
+
+<style>
+  .heading, .controls { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+  .controls { display: none; }
+  button {
+    width: 46px;
+    height: 46px;
+    justify-content: center;
+    border: 1px solid var(--color-ink);
+    border-radius: 50%;
+    transition: background 180ms;
+  }
+  button:first-child svg { transform: rotate(180deg); }
+  button:enabled:hover { background: var(--color-learning); }
+  button:disabled { opacity: .4; cursor: default; }
+  .carousel-wrapper {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 16px) / 1.12);
+    gap: 16px;
+    margin-top: 32px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+  }
+  .carousel-wrapper > div { scroll-snap-align: start; }
+  .carousel-wrapper > div:last-child { scroll-snap-align: end; }
+  .all {
+    margin-top: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: var(--color-action);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .all:hover { text-decoration: underline; }
+  @media (min-width: 768px) {
+    .controls { display: flex; }
+    .carousel-wrapper { grid-auto-columns: calc((100% - 40px) / 2.35); gap: 20px; }
+    .heading:has(.controls:not([hidden])) + p + .carousel-wrapper { scrollbar-width: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .carousel-wrapper { scroll-behavior: smooth; }
+  }
+</style>
+
+<script>
+  const track = document.querySelector<HTMLElement>('#featured')!;
+  const controls = document.querySelector<HTMLElement>('#explore .controls')!;
+  const [prev, next] = controls.querySelectorAll('button');
+  const status = document.querySelector('#explore [role="status"]')!;
+
+  function update() {
+    const limit = track.scrollWidth - track.clientWidth;
+    controls.hidden = limit <= 1;
+    const focused = document.activeElement;
+    prev.disabled = track.scrollLeft <= 1;
+    next.disabled = track.scrollLeft >= limit - 1;
+    if (focused === prev && prev.disabled) next.focus({ preventScroll: true });
+    if (focused === next && next.disabled) prev.focus({ preventScroll: true });
+  }
+
+  function move(direction: number) {
+    const [first, second] = track.children;
+    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    track.scrollBy({ left: direction * step });
+  }
+  prev.onclick = () => move(-1);
+  next.onclick = () => move(1);
+  new ResizeObserver(update).observe(track);
+  let timer: number;
+  track.addEventListener('scroll', () => {
+    clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      update();
+      const bounds = track.getBoundingClientRect();
+      const visible = Array.from(track.children).filter(card => {
+        const rect = card.getBoundingClientRect();
+        return rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1;
+      });
+      status.textContent = visible.map(card => card.querySelector('h3')?.textContent).join('. ');
+    }, 120);
+  });
+</script>

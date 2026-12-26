@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  compact?: boolean;
+}
+const { src, compact } = Astro.props;
+---
+
+<span class:list={{ compact }}>
+  <Image
+    src={src}
+    widths={[320, 420, 623]}
+    quality={75}
+    sizes={compact
+      ? '(max-width: 767px) 94vw, 320px'
+      : '(max-width: 767px) 94vw, (max-width: 1320px) 46vw, 610px'}
+    alt=""
+  />
+</span>
+
+<style>
+  span {
+    flex: auto;
+    position: relative;
+    min-height: 230px;
+  }
+  img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-position: center 32%;
+  }
+  @media (min-width: 768px) {
+    .compact {
+      width: 40%;
+      min-height: 250px;
+    }
+  }
+</style>

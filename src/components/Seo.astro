@@ -1,0 +1,100 @@
+---
+import { getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import hero from '../assets/landing/hero-desktop.jpg';
+import favicon from '../assets/favicon.svg?url';
+import { site, siteOrigin } from '../config/site';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  article?: CollectionEntry<'explore'>['data'];
+  collection?: CollectionEntry<'explore'>[];
+  noindex?: boolean;
+}
+
+const { article, collection, noindex } = Astro.props;
+const title = Astro.props.title ?? site.seo.title;
+const description = Astro.props.description ?? site.seo.description;
+const origin = siteOrigin(Astro.url);
+const absolute = (path: string) => origin ? new URL(path, origin).href : undefined;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const canonical = noindex ? undefined : absolute(path);
+const cover = article ?? collection?.[0]?.data;
+const social = noindex ? undefined : await getImage({
+  src: cover?.cover ?? hero, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 84,
+});
+const image = social && absolute(social.src);
+const imageAlt = cover?.coverAlt ?? site.seo.title;
+const published = article?.publishedAt.toISOString();
+const page = {
+  '@type': article ? 'Article' : collection ? 'CollectionPage' : 'WebSite',
+  name: article?.title ?? (collection ? 'Explore o Espanhol' : site.seo.name),
+  url: canonical,
+  inLanguage: site.seo.language,
+  description,
+  image,
+  ...(article && {
+    headline: article.title,
+    datePublished: published,
+    articleSection: article.category,
+    mainEntityOfPage: canonical,
+  }),
+  ...(collection && {
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: collection.map(({ id, data }, index) => ({
+        '@type': 'ListItem', position: index + 1, name: data.title, url: absolute(`/explore/${id}/`),
+      })),
+    },
+  }),
+};
+const crumbs = [
+  { name: 'Início', item: absolute('/') },
+  { name: 'Explore o Espanhol', item: absolute('/explore/') },
+  ...(article ? [{ name: article.title, item: canonical }] : []),
+];
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    page,
+    ...(origin && (article || collection) ? [{
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map((crumb, index) => ({
+        '@type': 'ListItem', position: index + 1, ...crumb,
+      })),
+    }] : []),
+  ],
+};
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={noindex ? 'noindex' : 'max-image-preview:large'} />
+<link rel="icon" href={favicon} type="image/svg+xml" />
+{canonical && <link rel="canonical" href={canonical} />}
+{!noindex && (
+  <>
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:site_name" content={site.seo.name} />
+    <meta property="og:locale" content={site.seo.language.replace('-', '_')} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {published && <meta property="article:published_time" content={published} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {image && (
+      <>
+        <meta property="og:image" content={image} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={imageAlt} />
+        <meta name="twitter:image" content={image} />
+        <meta name="twitter:image:alt" content={imageAlt} />
+      </>
+    )}
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
+  </>
+)}

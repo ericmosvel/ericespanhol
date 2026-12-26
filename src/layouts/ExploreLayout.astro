@@ -1,0 +1,32 @@
+---
+import Layout from './Layout.astro';
+import Footer from '../components/Footer.astro';
+import Logo from '../assets/logotipo.svg';
+import type { Props } from '../components/Seo.astro';
+const { article } = Astro.props;
+---
+
+<Layout {...Astro.props}>
+  <a href="#main" class="skip">Pular para o conteúdo</a>
+  <div class="page-shell">
+    <header>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="/" aria-label="eric.esp"><Logo class="brand" aria-hidden="true" /></a>
+        <a href={article ? '/explore/' : '/'}>← {article ? 'Todos os artigos' : 'Início'}</a>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </div>
+</Layout>
+
+<style>
+  main {
+    width: calc(100% - 2 * var(--edge));
+    max-width: 1240px;
+    margin: clamp(24px, 4vw, 64px) auto 0;
+  }
+  nav a:hover { text-decoration: underline; }
+</style>

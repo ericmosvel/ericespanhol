@@ -1,0 +1,51 @@
+---
+import BentoPhoto from './BentoPhoto.astro';
+import conversation from '../assets/landing/conversation.jpg';
+import career from '../assets/landing/career.jpg';
+import travel from '../assets/landing/travel.jpg';
+---
+
+<section>
+  <p class="index">01 / Novas possibilidades</p>
+  <h2>O idioma é só o começo.</h2>
+  <p>O que realmente importa é o que você pode viver com ele.</p>
+  <div class="card-grid benefits">
+    <article class="lavender feature">
+      <div>
+        <h3>Conversas que vão além das palavras.</h3>
+        <p>Expresse suas ideias e crie conexões reais.</p>
+      </div>
+      <BentoPhoto src={conversation} />
+    </article>
+    <article class="mint">
+      <div>
+        <h3>Seu talento, sem fronteiras.</h3>
+        <p>Comunique-se em novas situações profissionais.</p>
+      </div>
+      <BentoPhoto src={career} compact />
+    </article>
+    <article class="peach">
+      <div>
+        <h3>Viaje. Descubra. Conecte-se.</h3>
+        <p>Explore novos lugares com mais autonomia.</p>
+      </div>
+      <BentoPhoto src={travel} compact />
+    </article>
+  </div>
+</section>
+
+<style>
+  @media (min-width: 768px) {
+    .benefits article:not(.feature) {
+      flex-direction: row;
+    }
+    .benefits article:last-child {
+      flex-direction: row-reverse;
+    }
+    .benefits article:not(.feature) div {
+      width: 60%;
+      align-self: center;
+      padding: clamp(18px, 2vw, 36px);
+    }
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../config/site';
+---
+
+<Layout title={`Página não encontrada | ${site.seo.name}`} description="O endereço solicitado não foi encontrado." noindex>
+  <main class="page-shell">
+    <section>
+      <p class="index">Erro 404</p>
+      <h1>Página não encontrada</h1>
+      <p>O endereço pode ter mudado. Que tal continuar explorando o espanhol?</p>
+      <nav aria-label="Outros caminhos">
+        <a class="button" href="/">Voltar ao início</a>
+        <a href="/explore/">Explorar artigos →</a>
+      </nav>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  section { margin-bottom: var(--space); }
+  nav { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; margin-top: 32px; }
+  nav a:last-child { padding-block: 12px; color: var(--color-action); font-weight: 700; }
+  nav a:last-child:hover { text-decoration: underline; }
+</style>

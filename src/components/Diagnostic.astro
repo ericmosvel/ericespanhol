@@ -1,0 +1,63 @@
+---
+import QuizLink from './QuizLink.astro';
+import { site } from '../config/site';
+---
+
+<section class="wide dark split" id="diagnostic">
+  <div>
+    <p class="index">02 / Teste de nível</p>
+    <h2>Quanto espanhol você já sabe?</h2>
+    <p>Descubra seu nível e encontre seu próximo passo.</p>
+    <p>Gramática · Leitura · Áudio</p>
+    <QuizLink>Começar meu teste</QuizLink>
+    <small class="caption">
+      {site.diagnostic.ready
+        ? 'Gratuito · Até 20 questões · Resultado imediato'
+        : 'Prévia · Teste ainda indisponível'}
+    </small>
+  </div>
+  <figure class="question-preview">
+    <figcaption>Exemplo de questão</figcaption>
+    <p lang="es">Yo ___ de Brasil.</p>
+    <ol lang="es" type="A">
+      <li>soy</li>
+      <li>eres</li>
+      <li>somos</li>
+    </ol>
+  </figure>
+</section>
+
+<style>
+  #diagnostic {
+    padding: clamp(26px, 6vw, 100px);
+  }
+  .question-preview {
+    padding: var(--pad);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+  .question-preview figcaption {
+    margin: 0;
+    color: inherit;
+    font-size: inherit;
+    font-weight: 700;
+  }
+  #diagnostic .question-preview p {
+    color: inherit;
+    font-size: clamp(24px, 3vw, 40px);
+    font-weight: 700;
+  }
+  .question-preview ol {
+    padding: 0;
+    list-style-position: inside;
+    margin-bottom: 0;
+  }
+  .question-preview li {
+    padding: 10px 18px;
+    border-radius: var(--radius-control);
+    background: var(--color-canvas);
+    margin-top: 8px;
+  }
+</style>
