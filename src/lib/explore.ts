@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content';
+import { publishedByDate } from './articles';
 
 export async function publishedPosts() {
-  const posts = await getCollection('explore', ({ data }) => !data.draft);
-  return posts.sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+  return publishedByDate(await getCollection('explore'));
 }

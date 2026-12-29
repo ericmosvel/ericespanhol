@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import Logo from '../../assets/logotipo.svg';
+import photo from '../../assets/landing/conversation.jpg';
+import Steps from '../../components/assessment/Steps.astro';
+import Results from '../../components/assessment/Results.astro';
+import { site } from '../../config/site';
+import '../../styles/motion.css';
+import '../../styles/assessment.css';
+---
+<Layout title="Teste de nível de espanhol" description="Descubra seu nível de espanhol em cerca de 8 minutos." noindex>
+  <div class="assessment page-shell" data-endpoint={site.diagnostic.endpoint}>
+    <header class="site-nav">
+      <a href="/" aria-label="eric.esp — Início"><Logo class="brand" aria-hidden="true" /></a>
+      <a href="/" id="exit">Sair do teste <span aria-hidden="true">×</span></a>
+    </header>
+    <main>
+      <ol id="progress" class="flex" aria-label="Etapas do teste" hidden>
+        {['Entrada','Autoavaliação','Teste','Resultado'].map(label => <li>{label}</li>)}
+      </ol>
+      <div id="welcome" class="grid rounded-immersive bg-surface">
+        <div class="intro">
+          <p class="index">Teste de nível</p>
+          <h1>Seu espanhol, <em class="text-action font-editorial">hoje.</em></h1>
+          <p>Descubra seu nível de espanhol em cerca de 8 minutos. Não é uma prova oficial: é um diagnóstico para conhecer seu ponto de partida.</p>
+          <p class="headphones flex items-center">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M3 17v-5a9 9 0 1 1 18 0v5M3 15a2 2 0 0 1 2-2h2v8H5a2 2 0 0 1-2-2zm18 0a2 2 0 0 0-2-2h-2v8h2a2 2 0 0 0 2-2z"/>
+            </svg>
+            Prepare os fones para ouvir os áudios.
+          </p>
+          <button id="begin" class="button" type="button" disabled>Começar meu teste <span aria-hidden="true">→</span></button>
+          <small class="caption">Gratuito · Sem cadastro obrigatório</small>
+          <noscript>Ative o JavaScript para iniciar o teste.</noscript>
+        </div>
+        <Image src={photo} alt="" widths={[360,540,840]} sizes="(max-width: 719px) 95vw, 440px" loading="eager" />
+      </div>
+      <Steps />
+      <Results />
+      <div role="status" id="status"></div>
+      <div role="alert" id="error"></div>
+      <button type="button" id="retry" class="button" hidden>Tentar novamente</button>
+    </main>
+    <dialog aria-labelledby="exit-title" class="rounded-card text-ink">
+      <h2 id="exit-title">Sair do teste?</h2>
+      <p>Se sair agora, você perderá seu progresso.</p>
+      <form method="dialog" class="actions">
+        <button value="stay" class="button" autofocus>Continuar o teste</button>
+        <button value="leave">Sair</button>
+      </form>
+    </dialog>
+  </div>
+</Layout>
+<script>
+  import '../../lib/assessment/controller';
+</script>

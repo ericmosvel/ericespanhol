@@ -1,0 +1,63 @@
+---
+import { experience, goals, pages, scale } from '../../../supabase/functions/_shared/data';
+import { site } from '../../config/site';
+---
+<form id="steps" method="post" action="/teste/" class="bg-surface rounded-card" autocomplete="off" hidden>
+  <div data-screen="experience" hidden>
+    <h1 tabindex="-1">Qual é a sua experiência com o espanhol?</h1>
+    <div class="choices" role="radiogroup" aria-label="Experiência">
+      {Object.entries(experience).map(([id,label]) =>
+        <label><input type="radio" name="experience" value={id} required />{label}</label>)}
+    </div>
+  </div>
+  <div data-screen="goals" hidden>
+    <h1 tabindex="-1">Em quais situações você gostaria de falar espanhol com mais facilidade?</h1>
+    <p>Escolha uma ou mais opções.</p>
+    <div class="choices">
+      {Object.entries(goals).map(([id,[label]]) =>
+        <label><input type="checkbox" name="goals" value={id} />{label}</label>)}
+    </div>
+    <label id="other-label" hidden>Outras situações
+      <input type="text" name="other" maxlength="300" pattern=".*\S.*" />
+    </label>
+  </div>
+  {pages.map(({title,items},index) =>
+    <div data-screen={`likert${index}`} hidden>
+      <h1 tabindex="-1">{title}</h1>
+      <p>Leia cada afirmação e indique o quanto você concorda com ela.</p>
+      {Object.entries(items).map(([id,label]) =>
+        <fieldset>
+          <legend>{label}</legend>
+          <div class="ratings grid">
+            {scale.map((name,i) =>
+              <label>
+                <input type="radio" name={id} value={i+1} required />
+                <span aria-hidden="true">{i+1}</span> {name}
+              </label>)}
+          </div>
+        </fieldset>)}
+    </div>)}
+  <div data-screen="item" hidden>
+    <p id="instruction" class="index"></p>
+    <p id="passage" class="bg-canvas rounded-control" lang="es" hidden></p>
+    <button id="listen" type="button" class="rounded-pill" hidden></button>
+    <h1 id="question" lang="es" tabindex="-1" aria-describedby="instruction passage"></h1>
+    <div id="options" class="choices" role="radiogroup" aria-labelledby="question"></div>
+    <template id="choice"><label><input type="radio" name="answer" required /><span></span></label></template>
+  </div>
+  <div data-screen="close" hidden>
+    <h1 tabindex="-1"><label for="note">O que você gostaria de melhorar primeiro no seu espanhol?</label></h1>
+    <p>Opcional · Até 300 caracteres</p>
+    <textarea name="note" id="note" rows="3" maxlength="300"></textarea>
+    <label for="email">E-mail (opcional)</label>
+    <input type="email" id="email" name="email" maxlength="254" autocomplete="email" />
+    <div id="permission" hidden>
+      <label><input type="checkbox" name="consent" /> Autorizo o armazenamento do meu e-mail para receber o resultado deste teste, se eu solicitar.</label>
+      {site.footerLinks.map(([label,url]) => label === 'Privacidade' && <a href={url} target="_blank" rel="noopener">Política de privacidade</a>)}
+    </div>
+  </div>
+  <div class="actions">
+    <button type="button" id="back" hidden>Voltar</button>
+    <button type="submit" class="button" id="next">Continuar</button>
+  </div>
+</form>

@@ -13,8 +13,16 @@ if (site && (site.protocol !== 'https:' || site.href !== `${site.origin}/`)) {
 
 export default defineConfig({
   site: site?.origin,
+  redirects: { '/teste-de-espanhol/': '/teste/' },
   integrations: [mdx()],
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss(), {
+      name: 'local-assessment',
+      apply: 'serve',
+      async configureServer(server) {
+        const { localAssessment } = await import('./tests/support/local.ts');
+        server.middlewares.use('/__assessment', localAssessment());
+      }
+    }]
   }
 });

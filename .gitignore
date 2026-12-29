@@ -1,5 +1,7 @@
 # build output
 dist/
+.test-dist/
+coverage/
 
 # generated types
 .astro/
@@ -26,3 +28,6 @@ __pycache__/
 
 # jetbrains setting folder
 .idea/
+test-results/
+playwright-report/
+supabase/.temp/

@@ -1,0 +1,4 @@
+project_id = "espanhol"
+
+[functions.assessment]
+verify_jwt = false

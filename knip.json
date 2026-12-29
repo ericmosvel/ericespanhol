@@ -1,0 +1,3 @@
+{
+  "entry": ["supabase/functions/assessment/index.ts"]
+}

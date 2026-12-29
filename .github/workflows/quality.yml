@@ -1,0 +1,41 @@
+name: Quality
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Check Edge Function
+        run: deno check --config supabase/functions/assessment/deno.json supabase/functions/assessment/index.ts
+      - name: Unit and integration tests with coverage gates
+        run: npm run test:coverage
+      - run: npx playwright install --with-deps chromium --only-shell
+      - name: Build isolated Astro site and run browser tests
+        run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quality-reports
+          retention-days: 14
+          if-no-files-found: ignore
+          path: |
+            coverage/
+            playwright-report/
+            test-results/

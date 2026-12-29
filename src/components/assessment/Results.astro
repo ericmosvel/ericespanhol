@@ -1,0 +1,26 @@
+---
+import { site } from '../../config/site';
+---
+<div id="results" hidden>
+  <div class="cards grid">
+    <article class="rounded-card bg-learning">
+      <p class="index">Seu nível estimado</p>
+      <h1 tabindex="-1" id="level"></h1>
+      <div id="meter" aria-hidden="true">
+        {['A1','A2','B1','B2'].map(level => <span>{level}</span>)}
+      </div>
+      <p id="summary"></p>
+    </article>
+    {(['profile','contrast','friends','next'] as const).map((key,i) =>
+      <article data-card={key} class:list={['rounded-card',['bg-surface','bg-surface','bg-culture','bg-progress'][i]]} hidden>
+        <h2></h2>
+        <div></div>
+      </article>)}
+  </div>
+  <div class="actions">
+    <a class="button" id="contact" href={site.whatsapp ?? '/#plans'}>Quero conversar sobre meu plano de estudos</a>
+    <button type="button" id="send" hidden>Receber meu resultado por e-mail</button>
+    <button type="button" id="restart">Refazer o teste</button>
+  </div>
+  <p id="notice" class="caption"></p>
+</div>
